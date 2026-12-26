@@ -12,6 +12,7 @@ import Day06App from '../pages/Day-06/Day06App'
 import Day07App from '../pages/Day-07/Day07App'
 import Day08App from '../pages/Day-08/Day08App'
 import Day09App from '../pages/Day-09/Day09App'
+import Day10 from '../pages/Day-10/Day10'
 
 const DayWrapper = ({ children }) => (
   <div className="animate-fade-in-up bg-white/90 backdrop-blur-md border border-pink-200/80 rounded-3xl shadow-xl shadow-pink-200/40 overflow-hidden ring-1 ring-white/80">
@@ -94,6 +95,15 @@ const AppRoutes = () => {
           element={
             <DayWrapper>
               <Day09App />
+            </DayWrapper>
+          }
+        />
+
+        <Route
+          path="day-10"
+          element={
+            <DayWrapper>
+              <Day10 />
             </DayWrapper>
           }
         />
