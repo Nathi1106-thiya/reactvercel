@@ -34,8 +34,10 @@ const Data = () => {
 
   return (
     <div className="p-6 max-w-3xl mx-auto space-y-6">
-      <div className="bg-white/90 border border-pink-200 rounded-2xl p-6 shadow-sm shadow-pink-100">
-        <h2 className="font-display text-2xl font-bold text-rose-950 mb-4">User Details</h2>
+      <div className="bg-white/90 dark:bg-white/5 border border-slate-300/80 dark:border-white/15 rounded-2xl p-6 shadow-sm backdrop-blur-md">
+        <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-4">
+          User Details
+        </h2>
         <form onSubmit={handleclick} className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <input
             type="text"
@@ -43,7 +45,7 @@ const Data = () => {
             value={data.userName}
             name="userName"
             placeholder="Enter the Name"
-            className="border border-pink-200 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-400 focus:border-pink-400 transition"
+            className="bg-white dark:bg-black/40 border border-slate-300 dark:border-white/20 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-slate-500 dark:focus:ring-white/50 transition"
           />
           <input
             type="text"
@@ -51,7 +53,7 @@ const Data = () => {
             value={data.userAge}
             name="userAge"
             placeholder="Enter the Age"
-            className="border border-pink-200 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-400 focus:border-pink-400 transition"
+            className="bg-white dark:bg-black/40 border border-slate-300 dark:border-white/20 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-slate-500 dark:focus:ring-white/50 transition"
           />
           <input
             type="email"
@@ -59,7 +61,7 @@ const Data = () => {
             value={data.userEmail}
             name="userEmail"
             placeholder="Enter the Email"
-            className="border border-pink-200 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-pink-400 focus:border-pink-400 transition"
+            className="bg-white dark:bg-black/40 border border-slate-300 dark:border-white/20 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-slate-500 dark:focus:ring-white/50 transition"
           />
 
           <div className="sm:col-span-3">
@@ -67,13 +69,13 @@ const Data = () => {
               <input
                 type="submit"
                 value="Adding"
-                className="w-full sm:w-auto cursor-pointer bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold px-6 py-2.5 rounded-xl shadow-sm shadow-pink-300 transition-all"
+                className="w-full sm:w-auto cursor-pointer bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-200 dark:text-black font-semibold px-6 py-2.5 rounded-xl shadow-sm transition-all"
               />
             ) : (
               <button
                 type="button"
                 onClick={handleUpdate}
-                className="w-full sm:w-auto cursor-pointer bg-gradient-to-r from-fuchsia-500 to-pink-600 hover:from-fuchsia-600 hover:to-pink-700 text-white font-semibold px-6 py-2.5 rounded-xl shadow-sm shadow-pink-300 transition-all"
+                className="w-full sm:w-auto cursor-pointer bg-slate-700 hover:bg-slate-600 text-white dark:bg-slate-200 dark:hover:bg-white dark:text-black font-semibold px-6 py-2.5 rounded-xl shadow-sm transition-all"
               >
                 Update
               </button>
@@ -86,25 +88,25 @@ const Data = () => {
         {input.map((e, i) => (
           <div
             key={i}
-            className="bg-white/90 border border-pink-200 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 hover:border-pink-300 transition"
+            className="bg-white/90 dark:bg-white/5 border border-slate-300/80 dark:border-white/15 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 hover:border-slate-400 dark:hover:border-white/35 transition"
           >
             <div>
-              <h2 className="text-lg font-bold text-rose-950">{e.userName}</h2>
-              <h2 className="text-sm text-slate-600">{e.userAge}</h2>
-              <h2 className="text-sm text-pink-600">{e.userEmail}</h2>
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">{e.userName}</h2>
+              <h2 className="text-sm text-slate-600 dark:text-slate-300">{e.userAge}</h2>
+              <h2 className="text-sm text-slate-500 dark:text-slate-400">{e.userEmail}</h2>
             </div>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => handleEdit(e, i)}
-                className="bg-pink-100 hover:bg-pink-200 text-pink-800 font-medium px-4 py-2 rounded-lg transition"
+                className="bg-slate-200 hover:bg-slate-300 text-slate-900 dark:bg-white/15 dark:hover:bg-white/25 dark:text-white font-medium px-4 py-2 rounded-lg transition cursor-pointer"
               >
                 Edit
               </button>
               <button
                 type="button"
                 onClick={() => handleDelete(i)}
-                className="bg-rose-100 hover:bg-rose-200 text-rose-700 font-medium px-4 py-2 rounded-lg transition"
+                className="bg-slate-900 hover:bg-slate-700 text-white dark:bg-slate-700 dark:hover:bg-slate-600 font-medium px-4 py-2 rounded-lg transition cursor-pointer"
               >
                 Delete
               </button>

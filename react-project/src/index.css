@@ -1,20 +1,10 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-display: 'Playfair Display', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-
-  --color-blush-50: #fff5f8;
-  --color-blush-100: #ffe4ee;
-  --color-blush-200: #ffc9de;
-  --color-blush-300: #ff9ec4;
-  --color-blush-400: #f962a2;
-  --color-blush-500: #ec3480;
-  --color-blush-600: #d61b69;
-  --color-blush-700: #b31255;
-  --color-blush-800: #931249;
-  --color-blush-900: #7a1340;
-  --color-blush-950: #4a0724;
 }
 
 @keyframes fadeInUp {
@@ -33,7 +23,25 @@
     transform: translateY(0) scale(1);
   }
   50% {
-    transform: translateY(-18px) scale(1.05);
+    transform: translateY(-10px) scale(1.03);
+  }
+}
+
+@keyframes bhSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bhSpinReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
   }
 }
 
@@ -77,6 +85,38 @@
   animation: floatSlow 9s ease-in-out infinite;
 }
 
+.animate-bh-spin-slow {
+  animation: bhSpin 22s linear infinite;
+  will-change: transform;
+}
+
+.animate-bh-spin-outer {
+  animation: bhSpin 9s linear infinite;
+  will-change: transform;
+}
+
+.animate-bh-spin-fast {
+  animation: bhSpinReverse 4.5s linear infinite;
+  will-change: transform;
+}
+
+.animate-mw-spin {
+  animation: bhSpin 16s linear infinite;
+  will-change: transform;
+}
+
+.group:hover .animate-bh-spin-outer {
+  animation-duration: 5s;
+}
+
+.group:hover .animate-bh-spin-fast {
+  animation-duration: 2.6s;
+}
+
+.group:hover .animate-mw-spin {
+  animation-duration: 7.5s;
+}
+
 .card-shimmer::after {
   content: '';
   position: absolute;
@@ -85,7 +125,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.42),
+    rgba(255, 250, 232, 0.25),
     transparent
   );
   transform: translateX(-120%) skewX(-18deg);
@@ -101,8 +141,19 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
-  background-color: #fff5f9;
   font-family: var(--font-sans);
+}
+
+html[data-theme='dark'],
+html[data-theme='dark'] body {
+  background-color: #020307;
+  color: #f8fafc;
+}
+
+html[data-theme='light'],
+html[data-theme='light'] body {
+  background-color: #f4f7fb;
+  color: #0f172a;
 }
 
 #root {

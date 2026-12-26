@@ -1,30 +1,15 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { Atom, Home as HomeIcon, ArrowLeft, ChevronRight, Snowflake } from 'lucide-react'
+import { Orbit, Home as HomeIcon, ArrowLeft, ChevronRight, Moon, Sun } from 'lucide-react'
 import { dayNavItems } from '../links/AppLinks'
-import Snowfall from '../components/Snowfall'
+import { useTheme } from '../context/ThemeContext'
+import SpaceBackground from '../components/SpaceBackground'
 import ActionButton from '../components/ui/ActionButton'
 
 const MainLayout = () => {
   const { pathname } = useLocation()
   const navigate = useNavigate()
-
-  const [snowEnabled, setSnowEnabled] = useState(() => {
-    try {
-      const saved = localStorage.getItem('react-projects-snow')
-      return saved === null ? true : saved === 'true'
-    } catch {
-      return true
-    }
-  })
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('react-projects-snow', String(snowEnabled))
-    } catch {
-      // ignore storage errors
-    }
-  }, [snowEnabled])
+  const { isDark, toggleTheme } = useTheme()
 
   const activeDay = dayNavItems.find((item) => pathname.startsWith(item.path))
   const isHome = pathname === '/'
@@ -38,80 +23,76 @@ const MainLayout = () => {
   }
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-[#fff7fb] via-[#ffe8f3] to-[#f8e6f5] text-rose-950 overflow-x-clip">
-      {/* Winter Snowfall Effect — controlled by the Home page Snow toggle */}
-      {snowEnabled && <Snowfall />}
+    <div className="relative min-h-screen text-slate-900 dark:text-amber-50 overflow-x-clip">
+      {/* Procedural Realistic Rotating Black Hole / Milky Way Background (zero photos) */}
+      <SpaceBackground />
 
-      {/* Soft ambient winter-pink background glows */}
-      <div
-        className="pointer-events-none fixed -top-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-white/75 blur-3xl animate-float-slow"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none fixed top-1/3 -left-20 w-[26rem] h-[26rem] rounded-full bg-pink-300/35 blur-3xl animate-float-slow"
-        style={{ animationDelay: '-3s' }}
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none fixed bottom-0 right-10 w-[24rem] h-[24rem] rounded-full bg-rose-200/45 blur-3xl animate-float-slow"
-        style={{ animationDelay: '-6s' }}
-        aria-hidden="true"
-      />
-
-      {/* Full-width Fixed Frosty Glass Top Navbar */}
-      <header className="fixed top-0 inset-x-0 z-30 h-16 bg-white/75 backdrop-blur-xl border-b border-white/80 shadow-[0_6px_24px_-8px_rgba(236,72,153,0.22)]">
-        <div className="max-w-7xl mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-4">
+      {/* Full-width Fixed Transparent Glass Cosmic Navbar */}
+      <header className="fixed top-0 inset-x-0 z-30 h-16 bg-white/38 dark:bg-black/38 backdrop-blur-md border-b border-white/60 dark:border-white/14 shadow-[0_8px_24px_-10px_rgba(29,78,216,0.14)] dark:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.75)]">
+        <div className="max-w-7xl mx-auto h-full px-4 sm:px-8 flex items-center justify-between gap-3 sm:gap-4">
+          {/* Logo & Active Day Breadcrumb */}
           <Link to="/" className="flex items-center gap-3 min-w-0 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#f472b6] via-[#ec4899] to-[#db2777] flex items-center justify-center shadow-md shadow-pink-300/60 group-hover:scale-105 group-hover:rotate-6 transition-all duration-200 shrink-0">
-              <Atom className="w-5 h-5 text-white" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-900 via-blue-700 to-sky-500 dark:from-amber-100 dark:via-amber-200 dark:to-amber-400 flex items-center justify-center shadow-md shadow-sky-400/40 dark:shadow-[0_0_20px_rgba(251,191,36,0.35)] group-hover:scale-105 group-hover:rotate-12 transition-all duration-300 shrink-0">
+              <Orbit className="w-5 h-5 text-white dark:text-slate-950" />
             </div>
             <div className="min-w-0">
-              <h1 className="font-display text-base sm:text-xl font-bold tracking-wide bg-gradient-to-r from-[#be185d] via-[#ec4899] to-[#f472b6] bg-clip-text text-transparent truncate">
+              <h1 className="font-display text-base sm:text-xl font-bold tracking-wide bg-gradient-to-r from-blue-950 via-blue-800 to-sky-600 dark:from-white dark:via-amber-100 dark:to-amber-300 bg-clip-text text-transparent truncate">
                 REACT PROJECTS
               </h1>
               {!isHome && activeDay && (
-                <div className="flex items-center gap-1 text-[11px] text-pink-600/90 leading-tight truncate">
+                <div className="flex items-center gap-1 text-[11px] text-blue-900/75 dark:text-amber-100/75 leading-tight truncate">
                   <span>{activeDay.label}</span>
-                  <ChevronRight className="w-3 h-3 text-pink-400 shrink-0" />
-                  <span className="font-semibold text-rose-900 truncate">{activeDay.project}</span>
+                  <ChevronRight className="w-3 h-3 text-sky-600/80 dark:text-amber-300/60 shrink-0" />
+                  <span className="font-semibold text-blue-950 dark:text-white truncate">
+                    {activeDay.project}
+                  </span>
                 </div>
               )}
             </div>
           </Link>
 
-          {/* Home page: Snow ON/OFF toggle */}
-          {isHome ? (
+          {/* Right Action Controls: Theme Toggle on ALL pages + Back/Home inside day pages */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <ActionButton
-              onClick={() => setSnowEnabled((prev) => !prev)}
-              variant={snowEnabled ? 'primary' : 'outline'}
+              onClick={toggleTheme}
+              variant={isDark ? 'outline' : 'outline'}
               rounded="rounded-full"
-              aria-pressed={snowEnabled}
-              title={snowEnabled ? 'Turn off snowfall' : 'Turn on snowfall'}
+              aria-label={isDark ? 'Switch to Light Space Mode' : 'Switch to Dark Galaxy Mode'}
+              aria-pressed={isDark}
+              title={isDark ? 'Switch to White Space Mode' : 'Switch to Dark Galaxy Mode'}
+              className="!px-3 sm:!px-4"
             >
-              <Snowflake
-                className={`w-4 h-4 ${snowEnabled ? 'animate-spin' : ''}`}
-                style={snowEnabled ? { animationDuration: '8s' } : undefined}
-              />
-              <span>{snowEnabled ? 'Snow On' : 'Snow Off'}</span>
+              {isDark ? (
+                <>
+                  <Sun className="w-4 h-4 text-slate-100" />
+                  <span className="hidden sm:inline">White Mode</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="w-4 h-4 text-slate-800" />
+                  <span className="hidden sm:inline">Dark Mode</span>
+                </>
+              )}
             </ActionButton>
-          ) : (
-            /* Inside a day page: Back & Home buttons with comfortable spacing */
-            <div className="flex items-center gap-4 sm:gap-5 shrink-0">
-              <ActionButton
-                onClick={handleBack}
-                variant="outline"
-                className="hover:-translate-x-0.5"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                <span>Back</span>
-              </ActionButton>
 
-              <ActionButton to="/" variant="primary">
-                <HomeIcon className="w-4 h-4" />
-                <span>Home</span>
-              </ActionButton>
-            </div>
-          )}
+            {!isHome && (
+              <>
+                <ActionButton
+                  onClick={handleBack}
+                  variant="outline"
+                  className="hover:-translate-x-0.5 !px-3 sm:!px-4"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span className="hidden sm:inline">Back</span>
+                </ActionButton>
+
+                <ActionButton to="/" variant="primary" className="!px-3 sm:!px-4">
+                  <HomeIcon className="w-4 h-4" />
+                  <span className="hidden sm:inline">Home</span>
+                </ActionButton>
+              </>
+            )}
+          </div>
         </div>
       </header>
 

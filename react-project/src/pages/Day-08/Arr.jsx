@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react'
 
 const Arr = () => {
@@ -29,15 +28,15 @@ const Arr = () => {
     }
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-purple-100 via-pink-50 to-indigo-100 flex justify-center items-center p-6">
+        <div className="min-h-[60vh] bg-slate-100/70 dark:bg-black/30 flex justify-center items-center p-6 transition-colors">
 
-            <div className="bg-white w-full max-w-xl p-8 rounded-2xl shadow-2xl">
+            <div className="bg-white/95 dark:bg-white/5 border border-slate-200 dark:border-white/15 w-full max-w-xl p-8 rounded-2xl shadow-xl backdrop-blur-md">
 
-                <h1 className="text-3xl font-extrabold text-center text-purple-700 mb-2">
+                <h1 className="text-3xl font-extrabold text-center text-slate-900 dark:text-white mb-2">
                     Array Operations
                 </h1>
 
-                <p className="text-center text-gray-500 mb-8">
+                <p className="text-center text-slate-500 dark:text-slate-400 mb-8">
                     Manage Your Array Easily
                 </p>
 
@@ -46,28 +45,28 @@ const Arr = () => {
 
                     <button
                         onClick={Handlearr}
-                        className="bg-blue-500 text-white py-3 rounded-xl font-semibold hover:bg-blue-600 hover:scale-105 transition duration-300 shadow-md"
+                        className="bg-slate-900 dark:bg-white text-white dark:text-black py-3 rounded-xl font-semibold hover:bg-slate-700 dark:hover:bg-slate-200 hover:scale-105 transition duration-300 shadow-md cursor-pointer"
                     >
                         + Add
                     </button>
 
                     <button
                         onClick={Handleupdate}
-                        className="bg-purple-500 text-white py-3 rounded-xl font-semibold hover:bg-purple-600 hover:scale-105 transition duration-300 shadow-md"
+                        className="bg-slate-700 dark:bg-white/20 text-white py-3 rounded-xl font-semibold hover:bg-slate-600 dark:hover:bg-white/30 hover:scale-105 transition duration-300 shadow-md cursor-pointer"
                     >
                         Update
                     </button>
 
                     <button
                         onClick={Handledelete}
-                        className="bg-red-500 text-white py-3 rounded-xl font-semibold hover:bg-red-600 hover:scale-105 transition duration-300 shadow-md"
+                        className="bg-slate-500 dark:bg-slate-700 text-white py-3 rounded-xl font-semibold hover:bg-slate-600 dark:hover:bg-slate-600 hover:scale-105 transition duration-300 shadow-md cursor-pointer"
                     >
                         Delete
                     </button>
 
                     <button
                         onClick={handletotal}
-                        className="bg-emerald-500 text-white py-3 rounded-xl font-semibold hover:bg-emerald-600 hover:scale-105 transition duration-300 shadow-md"
+                        className="bg-slate-800 dark:bg-white/15 border border-transparent dark:border-white/25 text-white py-3 rounded-xl font-semibold hover:bg-slate-900 dark:hover:bg-white/25 hover:scale-105 transition duration-300 shadow-md cursor-pointer"
                     >
                         Total
                     </button>
@@ -75,9 +74,9 @@ const Arr = () => {
                 </div>
 
                 {/* Array Display */}
-                <div className="bg-purple-50 p-5 rounded-xl">
+                <div className="bg-slate-100 dark:bg-black/40 border border-slate-200 dark:border-white/10 p-5 rounded-xl">
 
-                    <h2 className="text-xl font-bold text-purple-800 mb-4 text-center">
+                    <h2 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-4 text-center">
                         Array Values
                     </h2>
 
@@ -86,7 +85,7 @@ const Arr = () => {
                         {arr.map((e, i) => (
                             <div
                                 key={i}
-                                className="bg-gradient-to-br from-purple-500 to-indigo-500 text-white w-16 h-16 rounded-xl flex justify-center items-center shadow-lg hover:scale-110 transition duration-300"
+                                className="bg-gradient-to-br from-slate-800 to-slate-600 dark:from-white dark:to-slate-300 text-white dark:text-black w-16 h-16 rounded-xl flex justify-center items-center shadow-lg hover:scale-110 transition duration-300"
                             >
                                 <h1 className="text-xl font-bold">{e}</h1>
                             </div>
@@ -97,13 +96,13 @@ const Arr = () => {
                 </div>
 
                 {/* Total Display */}
-                <div className="mt-6 bg-emerald-50 border border-emerald-200 p-5 rounded-xl text-center">
+                <div className="mt-6 bg-slate-100 dark:bg-white/5 border border-slate-300 dark:border-white/15 p-5 rounded-xl text-center">
 
-                    <h3 className="text-lg font-semibold text-emerald-700">
+                    <h3 className="text-lg font-semibold text-slate-700 dark:text-slate-300">
                         Total Count
                     </h3>
 
-                    <h1 className="text-4xl font-extrabold text-emerald-600 mt-2">
+                    <h1 className="text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
                         {total}
                     </h1>
 
@@ -115,4 +114,3 @@ const Arr = () => {
 }
 
 export default Arr
-
