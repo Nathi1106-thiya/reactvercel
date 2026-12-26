@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Atom, Home as HomeIcon, ArrowLeft, ChevronRight, Snowflake } from 'lucide-react'
 import { dayNavItems } from '../links/AppLinks'
 import Snowfall from '../components/Snowfall'
+import ActionButton from '../components/ui/ActionButton'
 
 const MainLayout = () => {
   const { pathname } = useLocation()
@@ -80,39 +81,35 @@ const MainLayout = () => {
 
           {/* Home page: Snow ON/OFF toggle */}
           {isHome ? (
-            <button
-              type="button"
+            <ActionButton
               onClick={() => setSnowEnabled((prev) => !prev)}
+              variant={snowEnabled ? 'primary' : 'outline'}
+              rounded="rounded-full"
               aria-pressed={snowEnabled}
               title={snowEnabled ? 'Turn off snowfall' : 'Turn on snowfall'}
-              className={`inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition-all duration-300 cursor-pointer shrink-0 ${
-                snowEnabled
-                  ? 'bg-gradient-to-r from-[#ec4899] to-[#db2777] text-white shadow-md shadow-pink-300/70 hover:from-[#db2777] hover:to-[#be185d] hover:scale-105'
-                  : 'bg-white/85 border border-pink-200 text-[#be185d] hover:bg-pink-50 hover:border-pink-400 shadow-sm'
-              }`}
             >
-              <Snowflake className={`w-4 h-4 ${snowEnabled ? 'animate-spin' : ''}`} style={snowEnabled ? { animationDuration: '8s' } : undefined} />
+              <Snowflake
+                className={`w-4 h-4 ${snowEnabled ? 'animate-spin' : ''}`}
+                style={snowEnabled ? { animationDuration: '8s' } : undefined}
+              />
               <span>{snowEnabled ? 'Snow On' : 'Snow Off'}</span>
-            </button>
+            </ActionButton>
           ) : (
             /* Inside a day page: Back & Home buttons with comfortable spacing */
             <div className="flex items-center gap-4 sm:gap-5 shrink-0">
-              <button
-                type="button"
+              <ActionButton
                 onClick={handleBack}
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2 rounded-xl bg-white/85 border border-pink-200 text-[#be185d] hover:bg-pink-50 hover:border-pink-400 hover:-translate-x-0.5 shadow-sm transition-all duration-200 cursor-pointer"
+                variant="outline"
+                className="hover:-translate-x-0.5"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back</span>
-              </button>
+              </ActionButton>
 
-              <Link
-                to="/"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2 rounded-xl bg-gradient-to-r from-[#ec4899] to-[#db2777] text-white hover:from-[#db2777] hover:to-[#be185d] shadow-md shadow-pink-300/60 hover:shadow-lg hover:shadow-pink-400/60 hover:-translate-y-0.5 transition-all duration-200"
-              >
+              <ActionButton to="/" variant="primary">
                 <HomeIcon className="w-4 h-4" />
                 <span>Home</span>
-              </Link>
+              </ActionButton>
             </div>
           )}
         </div>

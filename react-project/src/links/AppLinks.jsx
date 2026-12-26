@@ -8,8 +8,11 @@ import {
   SlidersHorizontal,
   Database,
   UserCog,
+  HardDrive,
 } from 'lucide-react'
 
+// To add a new project later, just add one line below!
+// Note: "icon" is optional — ProjectCard automatically uses a default icon if you skip it.
 export const dayNavItems = [
   { id: '01', path: '/day-01', label: 'Day 01', project: 'Student Portal', icon: LayoutTemplate },
   { id: '02', path: '/day-02', label: 'Day 02', project: 'Props & Children', icon: Boxes },
@@ -20,4 +23,5 @@ export const dayNavItems = [
   { id: '07', path: '/day-07', label: 'Day 07', project: 'State & Toggle', icon: SlidersHorizontal },
   { id: '08', path: '/day-08', label: 'Day 08', project: 'Data Rendering', icon: Database },
   { id: '09', path: '/day-09', label: 'Day 09', project: 'CRUD Manager', icon: UserCog },
+  { id: '10', path: '/day-10', label: 'Day 10', project: 'Local Storage', icon: HardDrive },
 ]

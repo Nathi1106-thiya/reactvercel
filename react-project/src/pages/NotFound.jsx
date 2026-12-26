@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import ActionButton from '../components/ui/ActionButton'
 
 const NotFound = () => {
   return (
@@ -8,12 +8,9 @@ const NotFound = () => {
         404
       </p>
       <h2 className="font-display text-2xl font-bold text-rose-950 mb-6">Page Not Found</h2>
-      <Link
-        to="/"
-        className="inline-block px-6 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold shadow-md shadow-pink-300/60 transition-all duration-200"
-      >
+      <ActionButton to="/" variant="primary" className="px-6 py-2.5">
         Back to Home
-      </Link>
+      </ActionButton>
     </div>
   )
 }
