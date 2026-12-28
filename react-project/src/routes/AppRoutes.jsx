@@ -26,7 +26,7 @@ const dayRoutes = [
   { path: 'day-07', Component: Day07App },
   { path: 'day-08/*', Component: Day08App },
   { path: 'day-09', Component: Day09App },
-  { path: 'day-10', Component: Day10 },
+  { path: 'day-10/*', Component: Day10 },
 ]
 
 const AppRoutes = () => {
