@@ -10,6 +10,8 @@ import {
   UserCog,
   HardDrive,
   Timer,
+  Search,
+  Users,
 } from 'lucide-react'
 
 import Day01App from '../projects/Day-01/Day01App'
@@ -23,6 +25,9 @@ import Day08App from '../projects/Day-08/Day08App'
 import Day09App from '../projects/Day-09/Day09App'
 import Day10 from '../projects/Day-10/Day10'
 import Day11App from '../projects/Day-11/Day11App'
+import Day12App from '../projects/Day-12/Day12App'
+import Day14App from '../projects/Day-14/Day14App'
+import Day15App from '../projects/Day-15/Day15App'
 
 /*
   ============================================================
@@ -129,6 +134,33 @@ export const projects = [
     title: 'Timers & useEffect',
     icon: Timer,
     Component: Day11App,
+    hasSubRoutes: true,
+  },
+  {
+    id: '12',
+    path: '/day-12',
+    label: 'Day 12',
+    title: 'Timer, Fetch & Reset',
+    icon: Timer,
+    Component: Day12App,
+    hasSubRoutes: true,
+  },
+  {
+    id: '14',
+    path: '/day-14',
+    label: 'Day 14',
+    title: 'Search & Practice',
+    icon: Search,
+    Component: Day14App,
+    hasSubRoutes: true,
+  },
+  {
+    id: '15',
+    path: '/day-15',
+    label: 'Day 15',
+    title: 'Name List & Fetch',
+    icon: Users,
+    Component: Day15App,
     hasSubRoutes: true,
   },
 ]
