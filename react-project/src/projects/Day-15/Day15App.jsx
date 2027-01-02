@@ -1,6 +1,6 @@
 import React from 'react'
 import { NavLink, Route, Routes } from 'react-router-dom'
-import NameListing from './NameListing'
+import Task1 from './Task1'
 import NameFetch from './NameFetch'
 
 const Day15App = () => {
@@ -35,7 +35,7 @@ const Day15App = () => {
 
       <div className="text-slate-800">
         <Routes>
-          <Route index element={<NameListing />} />
+          <Route index element={<Task1 />} />
           <Route path="task-2" element={<NameFetch />} />
         </Routes>
       </div>
